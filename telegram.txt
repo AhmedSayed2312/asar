@@ -1,0 +1,107 @@
+/**
+ * Telegram
+ * 
+ * Sends data to Telegram
+ * 
+ * @keywords telegram, sends, data, output, chat
+ * @operations none
+ */
+
+interface TelegramParameters {
+  resource?: 'chat' | 'callback' | 'file' | 'message';
+  operation?: 'get' | 'administrators' | 'member' | 'leave' | 'setDescription' | 'setTitle';
+  /** Unique identifier for the target chat or username, To find your chat ID ask @get_id_bot */
+  chatId: string;
+  /** Unique identifier of the message to delete */
+  messageId: string;
+  additionalFields?: any[];
+  /** Unique identifier of the target user */
+  userId: string;
+  /** New chat description, 0-255 characters */
+  description: string;
+  /** New chat title, 1-255 characters */
+  title: string;
+  /** Unique identifier for the query to be answered */
+  queryId: string;
+  /** A JSON-serialized array of results for the inline query */
+  results: string;
+  /** The ID of the file */
+  fileId: string;
+  /** Whether to download the file */
+  download?: boolean;
+  /** The type of the message to edit */
+  messageType?: 'inlineMessage' | 'message';
+  /** Whether the data to upload should be taken from binary field */
+  binaryData: boolean;
+  /** Name of the binary property that contains the data to upload */
+  binaryPropertyName: string;
+  /** Unique identifier of the inline message to edit */
+  inlineMessageId: string;
+  /** Additional interface options */
+  replyMarkup?: 'none' | 'inlineKeyboard';
+  /** Animation to send. Pass a file_id to send an animation that exists on the Telegram servers (recommended), an HTTP URL for Telegram to get an animation from the Internet. */
+  file?: string;
+  /** Type of action to broadcast. Choose one, depending on what the user is about to receive. The status is set for 5 seconds or less (when a message arrives from your bot). */
+  action?: 'find_location' | 'record_audio' | 'record_video' | 'record_video_note' | 'typing' | 'upload_audio' | 'upload_document' | 'upload_photo' | 'upload_video' | 'upload_video_note';
+  /** Location latitude */
+  latitude?: number;
+  /** Location longitude */
+  longitude?: number;
+  /** The media to add */
+  media?: { media?: Array<{ type?: 'photo' | 'video'; media?: string; additionalFields?: 'caption' | 'parse_mode' }> };
+  /** Text of the message to be sent */
+  text: string;
+  forceReply?: any[];
+  /** Adds an inline keyboard that appears right next to the message it belongs to */
+  inlineKeyboard?: { rows?: Array<{ row?: { buttons?: Array<{ text?: string; additionalFields?: 'callback_data' | 'pay' | 'switch_inline_query_current_chat' | 'switch_inline_query' | 'url' | 'web_app' }> } }> };
+  /** Adds a custom keyboard with reply options */
+  replyKeyboard?: { rows?: Array<{ row?: { buttons?: Array<{ text?: string; additionalFields?: 'request_contact' | 'request_location' | 'web_app' }> } }> };
+  replyKeyboardOptions?: any[];
+  replyKeyboardRemove?: any[];
+  message: string;
+  responseType?: 'approval' | 'freeText' | 'customForm';
+  defineForm?: 'fields' | 'json';
+  jsonOutput?: object;
+  formFields?: { values?: Array<{ fieldName?: string; fieldLabel?: string; fieldType?: 'checkbox' | 'html' | 'date' | 'dropdown' | 'email' | 'file' | 'hiddenField' | 'number' | 'password' | 'radio' | 'text' | 'textarea'; elementName?: string; placeholder?: string; defaultValue?: string; fieldValue?: string; fieldOptions?: { values?: Array<{ option?: string }> }; multiselectLegacyNotice?: any; multiselect?: boolean; limitSelection?: 'exact' | 'range' | 'unlimited'; numberOfSelections?: number; minSelections?: number; maxSelections?: number; html?: string; multipleFiles?: boolean; acceptFileTypes?: string; formatDate?: any; requiredField?: boolean }> };
+  approvalOptions?: { values?: Array<{ approvalType?: 'single' | 'double'; approveLabel?: string; disapproveLabel?: string }> };
+  options?: any[];
+}
+
+// Example usage (showing key parameters - see interface above for all options):
+// Telegram
+// Sends data to Telegram
+
+import { workflow, node, links } from '@n8n-as-code/transformer';
+
+@workflow({
+  name: 'My Workflow',
+  active: false
+})
+export class MyWorkflow {
+  @node({
+    name: 'Telegram',
+    type: 'n8n-nodes-base.telegram',
+    version: 1.2
+  })
+  Telegram = {
+  resource: 'message', // type: options (optional)
+  operation: 'get', // type: options (optional)
+  // Unique identifier for the target chat or username, To find your chat ID ask @get_id_bot
+  chatId: '', // type: string (required)
+  // Unique identifier of the message to delete
+  messageId: '', // type: string (required)
+  // Unique identifier of the target user
+  userId: '', // type: string (required)
+  // New chat description, 0-255 characters
+  description: '', // type: string (required)
+  // New chat title, 1-255 characters
+  title: '', // type: string (required)
+  };
+
+  @links()
+  defineRouting() {
+    // Connect your nodes here
+    // Example: this.Telegram.out(0).to(this.NextNode.in(0));
+  }
+}
+

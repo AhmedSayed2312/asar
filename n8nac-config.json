@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "activeInstanceId": "instance-f668c1eb",
+  "instances": [
+    {
+      "id": "instance-f668c1eb",
+      "name": "stridulatory-leola-hazardous.ngrok-free.dev · Ahmed Abdelkariem",
+      "host": "https://stridulatory-leola-hazardous.ngrok-free.dev",
+      "syncFolder": "workflows",
+      "projectId": "personal",
+      "projectName": "Personal",
+      "instanceIdentifier": "stridulatory_leola_hazardous_ngrok_free_dev_ahmed_a",
+      "verification": {
+        "status": "verified",
+        "normalizedHost": "https://stridulatory-leola-hazardous.ngrok-free.dev",
+        "userId": "59766f0d-1e94-4f6a-9108-6d8879200d15",
+        "userName": "Ahmed Abdelkariem",
+        "userEmail": "ahmedabdelkarim504@gmail.com",
+        "lastCheckedAt": "2026-04-03T13:45:49.165Z"
+      }
+    }
+  ],
+  "host": "https://stridulatory-leola-hazardous.ngrok-free.dev",
+  "syncFolder": "workflows",
+  "projectId": "personal",
+  "projectName": "Personal",
+  "instanceIdentifier": "stridulatory_leola_hazardous_ngrok_free_dev_ahmed_a"
+}
